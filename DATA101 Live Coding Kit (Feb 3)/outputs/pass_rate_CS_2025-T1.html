@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Pass rate - CS (2025-T1)</title>
+<style>
+  body { margin: 0; background: #0b1220; color: #e5e7eb;
+         font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif; }
+  .wrap { padding: 16px; }
+  .tip { position: fixed; pointer-events: none; background: rgba(17,24,39,0.92);
+          border: 1px solid rgba(148,163,184,0.35); border-radius: 10px;
+          padding: 8px 10px; font-size: 12px; opacity: 0; }
+</style>
+</head>
+<body>
+<div class='wrap'>
+<svg viewBox='0 0 760 360' width='760' height='360' xmlns='http://www.w3.org/2000/svg'>
+  <style>
+    .axis { stroke: #94a3b8; stroke-opacity: 0.55; }
+    .line { fill: none; stroke: #60a5fa; stroke-width: 3; }
+    circle { fill: #0ea5e9; stroke: #0b1220; stroke-width: 2; cursor: default; }
+    text { fill: #e5e7eb; font: 12px -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif; }
+  </style>
+
+  <text x='62' y='18' font-weight='700'>Pass rate - CS (2025-T1)</text>
+  <line class='axis' x1='62' y1='308' x2='742' y2='308' />
+  <line class='axis' x1='62' y1='24' x2='62' y2='308' />
+  <path class='line' d='M 62.0,106.7 L 97.8,107.6 L 133.6,100.2 L 169.4,105.9 L 205.2,107.5 L 240.9,104.6 L 276.7,107.1 L 312.5,109.4 L 348.3,113.5 L 384.1,117.7 L 419.9,114.0 L 455.7,114.7 L 491.5,109.9 L 527.3,110.6 L 563.1,119.0 L 598.8,117.0 L 634.6,114.0 L 670.4,125.6 L 706.2,126.7 L 742.0,129.3' />
+  <circle cx='62.0' cy='106.7' r='6' data-week='1' data-rate='0.854' /><circle cx='97.8' cy='107.6' r='6' data-week='2' data-rate='0.853' /><circle cx='133.6' cy='100.2' r='6' data-week='3' data-rate='0.866' /><circle cx='169.4' cy='105.9' r='6' data-week='4' data-rate='0.856' /><circle cx='205.2' cy='107.5' r='6' data-week='5' data-rate='0.853' /><circle cx='240.9' cy='104.6' r='6' data-week='6' data-rate='0.858' /><circle cx='276.7' cy='107.1' r='6' data-week='7' data-rate='0.854' /><circle cx='312.5' cy='109.4' r='6' data-week='8' data-rate='0.850' /><circle cx='348.3' cy='113.5' r='6' data-week='9' data-rate='0.842' /><circle cx='384.1' cy='117.7' r='6' data-week='10' data-rate='0.835' /><circle cx='419.9' cy='114.0' r='6' data-week='11' data-rate='0.842' /><circle cx='455.7' cy='114.7' r='6' data-week='12' data-rate='0.840' /><circle cx='491.5' cy='109.9' r='6' data-week='13' data-rate='0.849' /><circle cx='527.3' cy='110.6' r='6' data-week='14' data-rate='0.848' /><circle cx='563.1' cy='119.0' r='6' data-week='15' data-rate='0.833' /><circle cx='598.8' cy='117.0' r='6' data-week='16' data-rate='0.836' /><circle cx='634.6' cy='114.0' r='6' data-week='17' data-rate='0.842' /><circle cx='670.4' cy='125.6' r='6' data-week='18' data-rate='0.821' /><circle cx='706.2' cy='126.7' r='6' data-week='19' data-rate='0.819' /><circle cx='742.0' cy='129.3' r='6' data-week='20' data-rate='0.815' />
+</svg>
+</div>
+<div class='tip' id='tip'></div>
+<script>
+  const tip = document.getElementById('tip');
+  function showTip(e) {
+    const w = e.target.getAttribute('data-week');
+    const r = e.target.getAttribute('data-rate');
+    if (!w || !r) return;
+    tip.textContent = 'Week ' + w + ' · pass_rate ' + r;
+    tip.style.left = (e.clientX + 12) + 'px';
+    tip.style.top = (e.clientY + 12) + 'px';
+    tip.style.opacity = 1;
+  }
+  function hideTip() { tip.style.opacity = 0; }
+  document.querySelectorAll('circle').forEach(c => {
+    c.addEventListener('mousemove', showTip);
+    c.addEventListener('mouseleave', hideTip);
+  });
+</script>
+</body>
+</html>
